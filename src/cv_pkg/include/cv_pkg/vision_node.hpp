@@ -26,6 +26,7 @@ private:
     //变量复用，通过浅拷贝防止重复开内存来提升性能
     //cv::Mat imgOriginal_;
     cv::Mat imgHSV_;
+    cv::Mat element_;
     cv::Mat mask_,mask_high_,mask_low_;
 
     //HSV上下限制

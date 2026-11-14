@@ -9,6 +9,8 @@ VisionNode::VisionNode(const std::string& node_name) : Node(node_name)
     //imgOriginal_ = cv::Mat(480, 640, CV_8UC3);
     // 预分配 HSV 图内存
     imgHSV_ = cv::Mat(480, 640, CV_8UC3);
+    //形态学
+    element_ = cv::getStructuringElement(cv::MORPH_RECT,cv::Size(11,11));
     // 预分配 Mask 内存
     mask_ = cv::Mat(480, 640, CV_8UC1);
     mask_high_ = cv::Mat(480, 640, CV_8UC1);
@@ -31,9 +33,9 @@ cv::Point VisionNode::FindTargets(const cv::Mat& imgHSV)
     cv::bitwise_or(mask_low_,mask_high_,mask_);
 
     //形态学
-    cv::Mat element = cv::getStructuringElement(cv::MORPH_RECT,cv::Size(11,11));
-    cv::morphologyEx(mask_,mask_,cv::MORPH_OPEN,element);
-    cv::morphologyEx(mask_,mask_,cv::MORPH_CLOSE,element);
+    
+    cv::morphologyEx(mask_,mask_,cv::MORPH_OPEN,element_);
+    cv::morphologyEx(mask_,mask_,cv::MORPH_CLOSE,element_);
 
     //轮廓
     std::vector<std::vector<cv::Point>> contours;
@@ -110,7 +112,7 @@ void VisionNode::ImageCallback(const sensor_msgs::msg::Image::SharedPtr msg)
     }
     else
     {
-        RCLCPP_INFO(get_logger(),"没有找到目标");
+        RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 1000, "没有找到目标");
     }
 
 
