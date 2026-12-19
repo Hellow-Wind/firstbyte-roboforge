@@ -26,9 +26,10 @@ private:
     //变量复用，通过浅拷贝防止重复开内存来提升性能
     //cv::Mat imgOriginal_;
     cv::Mat imgHSV_;
-    cv::Mat element_;
-    cv::Mat mask_,mask_high_,mask_low_;
+    cv::Mat element_;//const
+    cv::Mat mask_,mask_high_,mask_low_;//const
 
+    //下面都const
     //HSV上下限制
     //mask1
     int iLowH_m1_ = 0;
@@ -57,7 +58,7 @@ private:
     double aspect_ratio_max_ = 1.3;
 
     //
-    std_msgs::msg::Int32 msg_;
+    
     
     //
     rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_target_;
@@ -66,3 +67,5 @@ private:
 };
 
 #endif
+
+//ros2 run usb_cam usb_cam_node_exe

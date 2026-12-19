@@ -10,7 +10,7 @@ VisionNode::VisionNode(const std::string& node_name) : Node(node_name)
     // 预分配 HSV 图内存
     imgHSV_ = cv::Mat(480, 640, CV_8UC3);
     //形态学
-    element_ = cv::getStructuringElement(cv::MORPH_RECT,cv::Size(11,11));
+    element_ = cv::getStructuringElement(cv::MORPH_RECT,cv::Size(5,5));
     // 预分配 Mask 内存
     mask_ = cv::Mat(480, 640, CV_8UC1);
     mask_high_ = cv::Mat(480, 640, CV_8UC1);
@@ -100,14 +100,14 @@ void VisionNode::ImageCallback(const sensor_msgs::msg::Image::SharedPtr msg)
     //图像处理
     cv::Point target = FindTargets(imgHSV_);
     
+    std_msgs::msg::Int32 position_msg;
     
-
     if(target.x!=-1)
     {
 
-        msg_.data = (target.x < imgHSV_.cols / 3) ? 0 : ((target.x < imgHSV_.cols * 2 / 3) ? 1 : 2);
+        position_msg.data = (target.x < imgHSV_.cols / 3) ? 0 : ((target.x < imgHSV_.cols * 2 / 3) ? 1 : 2);
 
-        pub_target_->publish(msg_);
+        pub_target_->publish(position_msg);
 
     }
     else
